@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>출입 기록</title>
+</head>
+<body>
+  <div id="status"></div>
+  <div id="formDiv" style="display:none;">
+    <label>식별 코드 입력: <input type="text" id="idInput"></label>
+    <button onclick="saveID()">저장</button>
+  </div>
+  <script>
+    let userID = localStorage.getItem("myID");
+    let status = document.getElementById('status');
+    if(userID) {
+      status.innerText = "출입 기록 중...";
+      sendLog(userID);
+    } else {
+      document.getElementById('formDiv').style.display = '';
+    }
+
+    function saveID() {
+      let id = document.getElementById('idInput').value.trim();
+      if(!id) return alert("코드를 입력하세요!");
+      localStorage.setItem("myID", id);
+      document.getElementById('formDiv').style.display = 'none';
+      status.innerText = "출입 기록 중...";
+      sendLog(id);
+    }
+
+    function sendLog(id) {
+      fetch(https://script.google.com/macros/s/AKfycby44g9B3_NH3Ld0FYQ_YwE-RSX5srDxqYVhH8AUZXvYbKHgX9qIoe5kjucK8R3YlcChjw/exec+encodeURIComponent(id))
+        .then(r => r.text())
+        .then(msg => {
+          status.innerText = "기록 완료! ("+new Date().toLocaleTimeString()+")";
+        })
+        .catch(()=>status.innerText="기록 실패!");
+    }
+  </script>
+</body>
+</html>
